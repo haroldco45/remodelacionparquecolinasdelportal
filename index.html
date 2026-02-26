@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeduría Parque El Triángulo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #f4f7f6; color: #333; }
+        .header-bg { background: linear-gradient(135deg, #1b5e20 0%, #4caf50 100%); color: white; padding: 30px 0; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .card { border: none; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .btn-success { background-color: #2e7d32; border: none; border-radius: 10px; padding: 10px 20px; transition: 0.3s; }
+        .btn-success:hover { background-color: #1b5e20; transform: translateY(-2px); }
+        .info-socializacion { background-color: #e8f5e9; border-left: 5px solid #2e7d32; padding: 15px; border-radius: 8px; }
+        .badge-status { font-size: 0.9em; padding: 8px 15px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="header-bg text-center">
+    <div class="container">
+        <h1>🌳 Veeduría Ciudadana</h1>
+        <p class="lead">Proyecto: Remodelación Parque Colinas del Portal</p>
+        <span class="badge bg-warning text-dark badge-status">Fase: Socialización 27-Feb</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card p-3">
+        <div class="info-socializacion">
+            <h5>📅 Cita de Socialización</h5>
+            <p class="mb-1"><strong>Lugar:</strong> Carrera 23 entre calles 22 y 22B (Predio JAC)</p>
+            <p class="mb-0"><strong>Hora:</strong> Viernes 27 de febrero - 4:00 p.m.</p>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <h4 class="mb-3 text-success">📊 Datos de la Obra</h4>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Constructora</label>
+                <input type="text" id="constructora" class="form-control" placeholder="Nombre de la empresa">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Interventoría</label>
+                <input type="text" id="interventoria" class="form-control" placeholder="Vigilancia técnica">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Presupuesto (COP)</label>
+                <input type="text" id="presupuesto" class="form-control" placeholder="Ej: $500.000.000">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Plazo (Meses)</label>
+                <input type="number" id="plazo" class="form-control" placeholder="Ej: 6">
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <h4 class="mb-3 text-success">📝 Reporte de Vecinos</h4>
+        <form id="obsForm">
+            <div class="mb-3">
+                <label class="form-label">Tu Nombre/Sector</label>
+                <input type="text" id="vecino" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Observación sobre el Plano o Construcción</label>
+                <textarea id="observacion" class="form-control" rows="3" placeholder="¿Qué sugerencia tienes para la obra?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Registrar Observación</button>
+        </form>
+    </div>
+
+    <div id="listaObservaciones" class="mt-4 pb-5">
+        </div>
+</div>
+
+<script>
+    const form = document.getElementById('obsForm');
+    const lista = document.getElementById('listaObservaciones');
+
+    // Cargar datos al iniciar
+    document.addEventListener('DOMContentLoaded', mostrarObservaciones);
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nuevaObs = {
+            id: Date.now(),
+            nombre: document.getElementById('vecino').value,
+            texto: document.getElementById('observacion').value,
+            fecha: new Date().toLocaleDateString()
+        };
+
+        let observaciones = JSON.parse(localStorage.getItem('obras_obs')) || [];
+        observaciones.unshift(nuevaObs); // Agregar al inicio
+        localStorage.setItem('obras_obs', JSON.stringify(observaciones));
+        
+        form.reset();
+        mostrarObservaciones();
+    });
+
+    function mostrarObservaciones() {
+        let observaciones = JSON.parse(localStorage.getItem('obras_obs')) || [];
+        lista.innerHTML = '<h5 class="mb-3">Historial de comentarios comunidad:</h5>';
+        
+        observaciones.forEach(obs => {
+            lista.innerHTML += `
+                <div class="card p-3 border-start border-success border-4 mb-2">
+                    <small class="text-muted">${obs.fecha}</small>
+                    <strong>${obs.nombre}:</strong>
+                    <span>${obs.texto}</span>
+                </div>
+            `;
+        });
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
